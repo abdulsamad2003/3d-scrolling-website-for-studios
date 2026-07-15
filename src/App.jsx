@@ -32,9 +32,14 @@ function App() {
       images.push(img);
     }
 
-    // Set canvas dimensions
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    // Set canvas dimensions considering high DPI screens
+    const setCanvasDimensions = () => {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+    };
+    
+    setCanvasDimensions();
 
     const render = () => {
       if (images[Math.round(airpods.frame) - 1]) {
@@ -54,8 +59,7 @@ function App() {
 
     // Handle window resize
     const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      setCanvasDimensions();
       render();
     };
     window.addEventListener('resize', handleResize);
@@ -161,7 +165,7 @@ function App() {
 
       <div
         ref={containerRef}
-        className="parent relative w-full h-[2000vh]"
+        className="parent relative w-full h-[800vh]"
       >
         <div className="w-full sticky top-0 left-0 h-screen overflow-hidden">
           <canvas
